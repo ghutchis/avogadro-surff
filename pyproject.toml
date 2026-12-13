@@ -1,0 +1,110 @@
+[project]
+name = "avogadro-surff"
+version = "0.1.0"
+description = "SURFF force field energy model for Avogadro 2, evaluated with ORCA"
+authors = [{name = "Geoff Hutchison", email = "geoff.hutchison@gmail.com"}]
+license = "BSD-3-Clause"
+readme = "README.md"
+requires-python = ">=3.11"
+# The "avogadro" wheel provides avogadro.energy, the binary protocol helper
+# this plugin builds on, so there is no copy of the protocol code to maintain
+# here. It brings numpy with it.
+dependencies = ["avogadro>=2.0", "orca-pi>=3.0"]
+
+# Avogadro runs a feature of this plugin as:
+#     pixi run avogadro-surff <identifier> --protocol binary-v1
+# The entry point name must begin with "avogadro-" for Avogadro to find it, and
+# by convention it is the plugin name itself.
+[project.scripts]
+avogadro-surff = "avogadro_surff:main"
+
+[build-system]
+build-backend = "uv_build"
+requires = ["uv_build>=0.10.2,<0.11.0"]
+
+# --- Pixi ------------------------------------------------------------------
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
+
+[tool.pixi.dependencies]
+python = ">=3.11"
+
+# Installing the plugin itself as an editable dependency is what lets Avogadro
+# invoke the entry point with `pixi run`.
+[tool.pixi.pypi-dependencies]
+avogadro_surff = { path = ".", editable = true }
+
+[tool.pixi.tasks]
+
+# pytest lives in a separate environment so that it is not installed alongside
+# the plugin when Avogadro sets it up for a user. `pixi run test` finds the
+# task there automatically.
+[tool.pixi.feature.test.dependencies]
+pytest = "*"
+
+[tool.pixi.feature.test.tasks]
+test = "pytest"
+
+[tool.pixi.environments]
+default = { solve-group = "default" }
+test = { features = ["test"], solve-group = "default" }
+
+# --- Dependency updates ----------------------------------------------------
+
+# .github/workflows/update-dependencies.yml checks daily for new releases of
+# each package listed here: on PyPI for [project].dependencies and
+# [tool.pixi.pypi-dependencies], on conda-forge for [tool.pixi.dependencies].
+# A conda-forge release counts once it is built for every platform above. On a
+# new release it opens a pull request that raises that package's ">=" floor and
+# bumps [project].version, so Avogadro offers installed copies the update (an
+# update reinstalls the plugin and its dependencies from scratch). Every package
+# listed needs a ">=" floor. An empty list turns the checks off.
+[tool.update-dependencies]
+track = ["avogadro", "orca-pi"]
+
+# --- Avogadro --------------------------------------------------------------
+
+[tool.avogadro]
+minimum-avogadro-version = "2.0"
+
+# Each feature is an entry in an array of tables, keyed by feature type. The
+# other supported types are electrostatic-models, file-formats, input-generators
+# and menu-commands.
+#
+# `protocol = "binary-v1"` selects the framed binary exchange implemented by
+# avogadro.energy. Omitting it selects the older line-based text protocol, which
+# cannot carry batches or Hessians.
+#
+# The support.* keys are promises Avogadro holds you to: it refuses to run the
+# model on a molecule outside them, so they must match what the code below
+# actually does.
+[[tool.avogadro.energy-models]]
+identifier = "SURFF"
+model-name = "SURFF"
+description = "ORCA SURFF force field energies and gradients (via OPI and ORCA 7)"
+input-format = "cjson"
+protocol = "binary-v1"
+support.gradients = true
+support.elements = "1-118"
+support.unit-cell = false
+support.ions = true
+support.radicals = true
+support.batch = false
+support.hessians = false
+# A filesystem path relative to the plugin directory, so the options JSON can
+# live anywhere; keeping it inside the package means it ships in a built wheel.
+user-options = "src/avogadro_surff/customization/surff_options.json"
+
+# A second energy model, for reference. Uncomment it, add a matching case to
+# __init__.py, and it will appear in the force field list alongside the first.
+#
+# [[tool.avogadro.energy-models]]
+# identifier = "SURFF-Fast"
+# model-name = "SURFF (fast)"
+# description = "A cheaper variant of SURFF"
+# input-format = "cjson"
+# protocol = "binary-v1"
+# support.gradients = true
+# support.elements = "1-118"

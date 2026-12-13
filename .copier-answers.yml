@@ -1,0 +1,33 @@
+# Written by copier so that `copier update` can pull in later template
+# improvements. Do not edit by hand; commit it alongside the project.
+_commit: a8924a1
+_src_path: /Users/ghutchis/Devel/plugins/avogadro-energy-template
+author_email: geoff.hutchison@gmail.com
+author_name: Geoff Hutchison
+build_backend: uv_build
+conda_dependencies: ''
+description: SURFF force field energy model for Avogadro 2, evaluated with ORCA
+example_backend: builtin
+github_user: ghutchis
+include_charges: false
+include_setup: false
+include_tests: true
+include_user_options: true
+license: BSD-3-Clause
+model_description: ORCA SURFF force field energies and gradients (via OPI and ORCA
+    7)
+model_identifier: SURFF
+model_name: SURFF
+platforms:
+- osx-arm64
+- linux-64
+- win-64
+plugin_name: avogadro-surff
+pypi_dependencies: orca-pi>=3.0
+python_requires: '3.11'
+support_batch: false
+support_elements: 1-118
+support_hessians: false
+support_ions: true
+support_radicals: true
+track_dependencies: avogadro, orca-pi

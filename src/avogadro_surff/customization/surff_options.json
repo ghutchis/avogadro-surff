@@ -1,0 +1,22 @@
+{
+  "solvent": {
+    "type": "stringList",
+    "label": "Solvent",
+    "values": [
+      "None",
+      "Water", "Acetone", "Acetonitrile", "Aniline", "Benzaldehyde",
+      "Benzene", "Chloroform", "Dichloromethane", "Carbon disulfide",
+      "Dioxane", "DMF", "DMSO", "Diethyl ether", "Ethanol", "Ethyl acetate",
+      "Furan", "Hexadecane", "Hexane", "Methanol", "Nitromethane", "Octanol",
+      "Octanol (water-saturated)", "Phenol", "THF", "Toluene"
+    ],
+    "default": 0,
+    "toolTip": "Implicit solvent (ALPB). Bonds and charge stay fixed; only the energy changes."
+  },
+  "orca_executable": {
+    "type": "filePath",
+    "label": "ORCA executable",
+    "default": "",
+    "toolTip": "Path to the orca program. Leave empty to use OPI_ORCA, the OPI config, or orca on the PATH."
+  }
+}
