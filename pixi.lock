@@ -1112,7 +1112,7 @@ packages:
 - pypi: ./
   name: avogadro-surff
   requires_dist:
-  - avogadro>=2.0
+  - avogadro>=2.1.0
   - orca-pi>=3.0
   requires_python: '>=3.11'
 - pypi: https://files.pythonhosted.org/packages/00/47/34d9b6e5622d6511867b34287f7e2cc84f0cf5e61773db70c51f233769d7/avogadro-2.1.0-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
